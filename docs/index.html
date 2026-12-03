@@ -127,11 +127,6 @@
 <span><span class="va">wa_species</span> <span class="op">&lt;-</span> <span class="fu"><a href="http://prioritizr.github.io/prioritizrdata/reference/wa_data.html" class="external-link">get_wa_species</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">wa_attr</span> <span class="op">&lt;-</span> <span class="fu"><a href="http://prioritizr.github.io/prioritizrdata/reference/wa_data.html" class="external-link">get_wa_attr</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># rescale public interest scores,</span></span>
-<span><span class="co"># note we use log10 transformation due to very high values and add a</span></span>
-<span><span class="co"># value of 0.01 so that all species have a non-zero value</span></span>
-<span><span class="va">wa_attr</span><span class="op">$</span><span class="va">interest_score</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">log10</a></span><span class="op">(</span><span class="va">wa_attr</span><span class="op">$</span><span class="va">interest_score</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span> <span class="op">+</span> <span class="fl">0.01</span></span>
-<span></span>
 <span><span class="co"># preview data</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">wa_species</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb10"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="do">## class       : SpatRaster</span></span>
@@ -146,18 +141,18 @@
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">wa_attr</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb12"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a><span class="do">## # A tibble: 396 × 6</span></span>
-<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="do">##    feature                  binomial family order extinction_prob interest_score</span></span>
-<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="do">##    &lt;chr&gt;                    &lt;chr&gt;    &lt;chr&gt;  &lt;chr&gt;           &lt;dbl&gt;          &lt;dbl&gt;</span></span>
-<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="do">##  1 Recurvirostra americana… Recurvi… Recur… Char…          0.0009          0.01 </span></span>
-<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="do">##  2 Botaurus lentiginosus (… Botauru… Ardei… Pele…          0.0009          0.311</span></span>
-<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="do">##  3 Botaurus lentiginosus (… Botauru… Ardei… Pele…          0.0009          0.311</span></span>
-<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="do">##  4 Corvus brachyrhynchos (… Corvus … Corvi… Pass…          0.0009          0.01 </span></span>
-<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="do">##  5 Corvus brachyrhynchos (… Corvus … Corvi… Pass…          0.0009          0.01 </span></span>
-<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="do">##  6 Cinclus mexicanus (full) Cinclus… Cincl… Pass…          0.0009          0.01 </span></span>
-<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="do">##  7 Spinus tristis (breedin… Spinus … Fring… Pass…          0.0009          0.01 </span></span>
-<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="do">##  8 Spinus tristis (nonbree… Spinus … Fring… Pass…          0.0009          0.01 </span></span>
-<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="do">##  9 Falco sparverius (breed… Falco s… Falco… Falc…          0.0009          3.73 </span></span>
-<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="do">## 10 Falco sparverius (nonbr… Falco s… Falco… Falc…          0.0009          3.73 </span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="do">##    feature                             binomial                family    order extinction_prob interest_score</span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="do">##    &lt;chr&gt;                               &lt;chr&gt;                   &lt;chr&gt;     &lt;chr&gt;           &lt;dbl&gt;          &lt;dbl&gt;</span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="do">##  1 Recurvirostra americana (breeding)  Recurvirostra americana Recurvir… Char…          0.0009              0</span></span>
+<span id="cb12-5"><a href="#cb12-5" tabindex="-1"></a><span class="do">##  2 Botaurus lentiginosus (breeding)    Botaurus lentiginosus   Ardeidae  Pele…          0.0009              1</span></span>
+<span id="cb12-6"><a href="#cb12-6" tabindex="-1"></a><span class="do">##  3 Botaurus lentiginosus (nonbreeding) Botaurus lentiginosus   Ardeidae  Pele…          0.0009              1</span></span>
+<span id="cb12-7"><a href="#cb12-7" tabindex="-1"></a><span class="do">##  4 Corvus brachyrhynchos (breeding)    Corvus brachyrhynchos   Corvidae  Pass…          0.0009              0</span></span>
+<span id="cb12-8"><a href="#cb12-8" tabindex="-1"></a><span class="do">##  5 Corvus brachyrhynchos (nonbreeding) Corvus brachyrhynchos   Corvidae  Pass…          0.0009              0</span></span>
+<span id="cb12-9"><a href="#cb12-9" tabindex="-1"></a><span class="do">##  6 Cinclus mexicanus (full)            Cinclus mexicanus       Cinclidae Pass…          0.0009              0</span></span>
+<span id="cb12-10"><a href="#cb12-10" tabindex="-1"></a><span class="do">##  7 Spinus tristis (breeding)           Spinus tristis          Fringill… Pass…          0.0009              0</span></span>
+<span id="cb12-11"><a href="#cb12-11" tabindex="-1"></a><span class="do">##  8 Spinus tristis (nonbreeding)        Spinus tristis          Fringill… Pass…          0.0009              0</span></span>
+<span id="cb12-12"><a href="#cb12-12" tabindex="-1"></a><span class="do">##  9 Falco sparverius (breeding)         Falco sparverius        Falconid… Falc…          0.0009           5281</span></span>
+<span id="cb12-13"><a href="#cb12-13" tabindex="-1"></a><span class="do">## 10 Falco sparverius (nonbreeding)      Falco sparverius        Falconid… Falc…          0.0009           5281</span></span>
 <span id="cb12-14"><a href="#cb12-14" tabindex="-1"></a><span class="do">## # ℹ 386 more rows</span></span></code></pre></div>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># plot the first nine layers of species distribution data</span></span>
@@ -242,16 +237,16 @@
 <span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a><span class="do">## ││├•objective:  minimum shortfall objective (`budget` = 5249.094)</span></span>
 <span id="cb20-10"><a href="#cb20-10" tabindex="-1"></a><span class="do">## ││├•penalties:</span></span>
 <span id="cb20-11"><a href="#cb20-11" tabindex="-1"></a><span class="do">## │││└•1:         none specified</span></span>
-<span id="cb20-12"><a href="#cb20-12" tabindex="-1"></a><span class="do">## ││└•features:   "Recurvirostra americana (breeding)", … (396 total)</span></span>
+<span id="cb20-12"><a href="#cb20-12" tabindex="-1"></a><span class="do">## ││└•features:   "Recurvirostra americana (breeding)", "Botaurus lentiginosus (breeding)", … (396 total)</span></span>
 <span id="cb20-13"><a href="#cb20-13" tabindex="-1"></a><span class="do">## ││ ├•targets:   relative targets (all equal to 0.8)</span></span>
 <span id="cb20-14"><a href="#cb20-14" tabindex="-1"></a><span class="do">## ││ └•weights:   continuous values (between 0.0009 and 0.4276)</span></span>
 <span id="cb20-15"><a href="#cb20-15" tabindex="-1"></a><span class="do">## │├•name:        public_interest_species</span></span>
 <span id="cb20-16"><a href="#cb20-16" tabindex="-1"></a><span class="do">## ││├•objective:  minimum shortfall objective (`budget` = 5249.094)</span></span>
 <span id="cb20-17"><a href="#cb20-17" tabindex="-1"></a><span class="do">## ││├•penalties:</span></span>
 <span id="cb20-18"><a href="#cb20-18" tabindex="-1"></a><span class="do">## │││└•1:         none specified</span></span>
-<span id="cb20-19"><a href="#cb20-19" tabindex="-1"></a><span class="do">## ││└•features:   "Recurvirostra americana (breeding)", … (396 total)</span></span>
+<span id="cb20-19"><a href="#cb20-19" tabindex="-1"></a><span class="do">## ││└•features:   "Recurvirostra americana (breeding)", "Botaurus lentiginosus (breeding)", … (396 total)</span></span>
 <span id="cb20-20"><a href="#cb20-20" tabindex="-1"></a><span class="do">## ││ ├•targets:   relative targets (all equal to 0.8)</span></span>
-<span id="cb20-21"><a href="#cb20-21" tabindex="-1"></a><span class="do">## ││ └•weights:   continuous values (between 0.01 and 5.492126)</span></span>
+<span id="cb20-21"><a href="#cb20-21" tabindex="-1"></a><span class="do">## ││ └•weights:   continuous values (between 0 and 303476)</span></span>
 <span id="cb20-22"><a href="#cb20-22" tabindex="-1"></a><span class="do">## │├•name:        vulnerable_carbon</span></span>
 <span id="cb20-23"><a href="#cb20-23" tabindex="-1"></a><span class="do">## ││├•objective:  maximum weighted sum objective (`budget` = 5249.094)</span></span>
 <span id="cb20-24"><a href="#cb20-24" tabindex="-1"></a><span class="do">## ││├•penalties:</span></span>
@@ -274,7 +269,7 @@
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># print the number of solutions generated</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">ms</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb23"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="do">## [1] 11</span></span></code></pre></div>
+<div class="sourceCode" id="cb23"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="do">## [1] 9</span></span></code></pre></div>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># convert prioritizations to multi-layer raster,</span></span>
 <span><span class="co"># and over-write values for existing protected areas to help with plotting</span></span>
@@ -306,11 +301,8 @@
 <span>  <span class="va">ms</span>,</span>
 <span>  FUN.VALUE <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>,</span>
 <span>  <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="fu"><a href="https://rspatial.github.io/terra/reference/summarize-generics.html" class="external-link">mean</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="https://prioritizr.net/reference/eval_target_coverage_summary.html" class="external-link">eval_target_coverage_summary</a></span><span class="op">(</span><span class="va">p1</span>, <span class="va">x</span><span class="op">)</span><span class="op">$</span><span class="va">relative_met</span> <span class="op">*</span></span>
-<span>      <span class="fl">100</span> <span class="op">*</span></span>
-<span>      <span class="va">wa_attr</span><span class="op">$</span><span class="va">extinction_prob</span></span>
-<span>    <span class="op">)</span></span>
+<span>      <span class="fu"><a href="https://rspatial.github.io/terra/reference/weighted.mean.html" class="external-link">weighted.mean</a></span><span class="op">(</span><span class="fu"><a href="https://prioritizr.net/reference/eval_target_coverage_summary.html" class="external-link">eval_target_coverage_summary</a></span><span class="op">(</span><span class="va">p1</span>, <span class="va">x</span><span class="op">)</span><span class="op">$</span><span class="va">relative_met</span> <span class="op">*</span> <span class="fl">100</span>,</span>
+<span>                    <span class="va">wa_attr</span><span class="op">$</span><span class="va">extinction_prob</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -322,11 +314,8 @@
 <span>  <span class="va">ms</span>,</span>
 <span>  FUN.VALUE <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>,</span>
 <span>  <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="fu"><a href="https://rspatial.github.io/terra/reference/summarize-generics.html" class="external-link">mean</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="https://prioritizr.net/reference/eval_target_coverage_summary.html" class="external-link">eval_target_coverage_summary</a></span><span class="op">(</span><span class="va">p2</span>, <span class="va">x</span><span class="op">)</span><span class="op">$</span><span class="va">relative_met</span> <span class="op">*</span></span>
-<span>      <span class="fl">100</span> <span class="op">*</span></span>
-<span>      <span class="va">wa_attr</span><span class="op">$</span><span class="va">interest_score</span></span>
-<span>    <span class="op">)</span></span>
+<span>      <span class="fu"><a href="https://rspatial.github.io/terra/reference/weighted.mean.html" class="external-link">weighted.mean</a></span><span class="op">(</span><span class="fu"><a href="https://prioritizr.net/reference/eval_target_coverage_summary.html" class="external-link">eval_target_coverage_summary</a></span><span class="op">(</span><span class="va">p2</span>, <span class="va">x</span><span class="op">)</span><span class="op">$</span><span class="va">relative_met</span> <span class="op">*</span> <span class="fl">100</span>,</span>
+<span>                  <span class="va">wa_attr</span><span class="op">$</span><span class="va">interest_score</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
 <span><span class="op">)</span></span>
 <span></span>
@@ -337,26 +326,23 @@
 <span>  <span class="va">ms</span>,</span>
 <span>  FUN.VALUE <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span>,</span>
 <span>  <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">{</span></span>
-<span>    <span class="fu"><a href="https://rspatial.github.io/terra/reference/summarize-generics.html" class="external-link">mean</a></span><span class="op">(</span></span>
-<span>      <span class="fu"><a href="https://prioritizr.net/reference/eval_feature_representation_summary.html" class="external-link">eval_feature_representation_summary</a></span><span class="op">(</span><span class="va">p3</span>, <span class="va">x</span><span class="op">)</span><span class="op">$</span><span class="va">relative_held</span> <span class="op">*</span> <span class="fl">100</span></span>
-<span>    <span class="op">)</span></span>
+<span>      <span class="fu"><a href="https://rspatial.github.io/terra/reference/summarize-generics.html" class="external-link">mean</a></span><span class="op">(</span><span class="fu"><a href="https://prioritizr.net/reference/eval_feature_representation_summary.html" class="external-link">eval_feature_representation_summary</a></span><span class="op">(</span><span class="va">p3</span>, <span class="va">x</span><span class="op">)</span><span class="op">$</span><span class="va">relative_held</span> <span class="op">*</span> <span class="fl">100</span>,</span>
+<span>         na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># print the metrics</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">metric_data</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb26"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a><span class="do">##           name threatened_species public_interest_species vulnerable_carbon</span></span>
-<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a><span class="do">## 1   solution_1          0.3581032                48.35750          15.76133</span></span>
-<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a><span class="do">## 2   solution_2          0.3561382                51.65796          15.26430</span></span>
-<span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a><span class="do">## 3   solution_3          0.2286733                34.95139          23.29413</span></span>
-<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a><span class="do">## 4   solution_4          0.2206898                50.81793          21.42134</span></span>
-<span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a><span class="do">## 5   solution_5          0.3041822                51.02351          19.53688</span></span>
-<span id="cb26-7"><a href="#cb26-7" tabindex="-1"></a><span class="do">## 6   solution_6          0.3328820                50.81700          17.66222</span></span>
-<span id="cb26-8"><a href="#cb26-8" tabindex="-1"></a><span class="do">## 7   solution_7          0.3094408                49.98532          19.53835</span></span>
-<span id="cb26-9"><a href="#cb26-9" tabindex="-1"></a><span class="do">## 8   solution_8          0.3352435                50.04114          17.69861</span></span>
-<span id="cb26-10"><a href="#cb26-10" tabindex="-1"></a><span class="do">## 9   solution_9          0.2568405                49.15617          21.42735</span></span>
-<span id="cb26-11"><a href="#cb26-11" tabindex="-1"></a><span class="do">## 10 solution_10          0.3026054                49.38533          19.55482</span></span>
-<span id="cb26-12"><a href="#cb26-12" tabindex="-1"></a><span class="do">## 11 solution_11          0.3310988                49.13349          17.78224</span></span></code></pre></div>
+<div class="sourceCode" id="cb26"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a><span class="do">##         name threatened_species public_interest_species vulnerable_carbon</span></span>
+<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a><span class="do">## 1 solution_1           61.41344                26.34550          15.86696</span></span>
+<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a><span class="do">## 2 solution_2           58.15168                32.65586          15.33272</span></span>
+<span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a><span class="do">## 3 solution_3           39.75290                17.02601          23.30020</span></span>
+<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a><span class="do">## 4 solution_4           45.32209                31.07989          19.58390</span></span>
+<span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a><span class="do">## 5 solution_5           53.47090                31.21428          17.73247</span></span>
+<span id="cb26-7"><a href="#cb26-7" tabindex="-1"></a><span class="do">## 6 solution_6           54.05528                30.44821          17.78764</span></span>
+<span id="cb26-8"><a href="#cb26-8" tabindex="-1"></a><span class="do">## 7 solution_7           38.86971                27.93015          21.45098</span></span>
+<span id="cb26-9"><a href="#cb26-9" tabindex="-1"></a><span class="do">## 8 solution_8           49.92638                28.10809          19.59451</span></span>
+<span id="cb26-10"><a href="#cb26-10" tabindex="-1"></a><span class="do">## 9 solution_9           56.29080                28.66153          17.74546</span></span></code></pre></div>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># create plot to visualize trade-offs based on metrics</span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span></span>
@@ -425,7 +411,7 @@
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
 <li>
-<a href="https://www.linkedin.com/in/aboozar-mohammadi-4a2559b0/" class="external-link">Aboozar Mohammadi</a> <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/0000-0003-3411-9424" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<a href="https://www.linkedin.com/in/aboozar-madi-4a2559b0/" class="external-link">Aboozar Mohammadi</a> <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/0000-0003-3411-9424" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
 <li>
 <a href="https://jeffrey-hanson.com" class="external-link">Jeffrey O Hanson</a> <br><small class="roles"> Author </small> <a href="https://orcid.org/0000-0002-4716-6134" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
 </ul>
@@ -438,11 +424,11 @@
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by <a href="https://www.linkedin.com/in/aboozar-mohammadi-4a2559b0/" class="external-link">Aboozar Mohammadi</a>, <a href="https://jeffrey-hanson.com" class="external-link">Jeffrey O Hanson</a>.</p>
+  <p>Developed by <a href="https://www.linkedin.com/in/aboozar-madi-4a2559b0/" class="external-link">Aboozar Mohammadi</a>, <a href="https://jeffrey-hanson.com" class="external-link">Jeffrey O Hanson</a>.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>

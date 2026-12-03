@@ -158,11 +158,6 @@ range between 0 and 1 to assist with interpretation.
 wa_species <- get_wa_species()
 wa_attr <- get_wa_attr()
 
-# rescale public interest scores,
-# note we use log10 transformation due to very high values and add a
-# value of 0.01 so that all species have a non-zero value
-wa_attr$interest_score <- log10(wa_attr$interest_score + 1) + 0.01
-
 # preview data
 print(wa_species)
 ```
@@ -182,18 +177,18 @@ print(wa_attr)
 ```
 
     ## # A tibble: 396 × 6
-    ##    feature                  binomial family order extinction_prob interest_score
-    ##    <chr>                    <chr>    <chr>  <chr>           <dbl>          <dbl>
-    ##  1 Recurvirostra americana… Recurvi… Recur… Char…          0.0009          0.01 
-    ##  2 Botaurus lentiginosus (… Botauru… Ardei… Pele…          0.0009          0.311
-    ##  3 Botaurus lentiginosus (… Botauru… Ardei… Pele…          0.0009          0.311
-    ##  4 Corvus brachyrhynchos (… Corvus … Corvi… Pass…          0.0009          0.01 
-    ##  5 Corvus brachyrhynchos (… Corvus … Corvi… Pass…          0.0009          0.01 
-    ##  6 Cinclus mexicanus (full) Cinclus… Cincl… Pass…          0.0009          0.01 
-    ##  7 Spinus tristis (breedin… Spinus … Fring… Pass…          0.0009          0.01 
-    ##  8 Spinus tristis (nonbree… Spinus … Fring… Pass…          0.0009          0.01 
-    ##  9 Falco sparverius (breed… Falco s… Falco… Falc…          0.0009          3.73 
-    ## 10 Falco sparverius (nonbr… Falco s… Falco… Falc…          0.0009          3.73 
+    ##    feature                             binomial                family    order extinction_prob interest_score
+    ##    <chr>                               <chr>                   <chr>     <chr>           <dbl>          <dbl>
+    ##  1 Recurvirostra americana (breeding)  Recurvirostra americana Recurvir… Char…          0.0009              0
+    ##  2 Botaurus lentiginosus (breeding)    Botaurus lentiginosus   Ardeidae  Pele…          0.0009              1
+    ##  3 Botaurus lentiginosus (nonbreeding) Botaurus lentiginosus   Ardeidae  Pele…          0.0009              1
+    ##  4 Corvus brachyrhynchos (breeding)    Corvus brachyrhynchos   Corvidae  Pass…          0.0009              0
+    ##  5 Corvus brachyrhynchos (nonbreeding) Corvus brachyrhynchos   Corvidae  Pass…          0.0009              0
+    ##  6 Cinclus mexicanus (full)            Cinclus mexicanus       Cinclidae Pass…          0.0009              0
+    ##  7 Spinus tristis (breeding)           Spinus tristis          Fringill… Pass…          0.0009              0
+    ##  8 Spinus tristis (nonbreeding)        Spinus tristis          Fringill… Pass…          0.0009              0
+    ##  9 Falco sparverius (breeding)         Falco sparverius        Falconid… Falc…          0.0009           5281
+    ## 10 Falco sparverius (nonbreeding)      Falco sparverius        Falconid… Falc…          0.0009           5281
     ## # ℹ 386 more rows
 
 ``` r
@@ -334,16 +329,16 @@ print(mp)
     ## ││├•objective:  minimum shortfall objective (`budget` = 5249.094)
     ## ││├•penalties:
     ## │││└•1:         none specified
-    ## ││└•features:   "Recurvirostra americana (breeding)", … (396 total)
+    ## ││└•features:   "Recurvirostra americana (breeding)", "Botaurus lentiginosus (breeding)", … (396 total)
     ## ││ ├•targets:   relative targets (all equal to 0.8)
     ## ││ └•weights:   continuous values (between 0.0009 and 0.4276)
     ## │├•name:        public_interest_species
     ## ││├•objective:  minimum shortfall objective (`budget` = 5249.094)
     ## ││├•penalties:
     ## │││└•1:         none specified
-    ## ││└•features:   "Recurvirostra americana (breeding)", … (396 total)
+    ## ││└•features:   "Recurvirostra americana (breeding)", "Botaurus lentiginosus (breeding)", … (396 total)
     ## ││ ├•targets:   relative targets (all equal to 0.8)
-    ## ││ └•weights:   continuous values (between 0.01 and 5.492126)
+    ## ││ └•weights:   continuous values (between 0 and 303476)
     ## │├•name:        vulnerable_carbon
     ## ││├•objective:  maximum weighted sum objective (`budget` = 5249.094)
     ## ││├•penalties:
@@ -373,7 +368,7 @@ distribution of priority areas.
 print(length(ms))
 ```
 
-    ## [1] 11
+    ## [1] 9
 
 ``` r
 # convert prioritizations to multi-layer raster,
@@ -411,11 +406,8 @@ metric_data$threatened_species <- vapply(
   ms,
   FUN.VALUE = numeric(1),
   function(x) {
-    mean(
-      eval_target_coverage_summary(p1, x)$relative_met *
-      100 *
-      wa_attr$extinction_prob
-    )
+      weighted.mean(eval_target_coverage_summary(p1, x)$relative_met * 100,
+                    wa_attr$extinction_prob, na.rm = TRUE)
   }
 )
 
@@ -427,11 +419,8 @@ metric_data$public_interest_species <- vapply(
   ms,
   FUN.VALUE = numeric(1),
   function(x) {
-    mean(
-      eval_target_coverage_summary(p2, x)$relative_met *
-      100 *
-      wa_attr$interest_score
-    )
+      weighted.mean(eval_target_coverage_summary(p2, x)$relative_met * 100,
+                  wa_attr$interest_score, na.rm = TRUE)
   }
 )
 
@@ -442,9 +431,8 @@ metric_data$vulnerable_carbon <- vapply(
   ms,
   FUN.VALUE = numeric(1),
   function(x) {
-    mean(
-      eval_feature_representation_summary(p3, x)$relative_held * 100
-    )
+      mean(eval_feature_representation_summary(p3, x)$relative_held * 100,
+         na.rm = TRUE)
   }
 )
 
@@ -452,18 +440,16 @@ metric_data$vulnerable_carbon <- vapply(
 print(metric_data)
 ```
 
-    ##           name threatened_species public_interest_species vulnerable_carbon
-    ## 1   solution_1          0.3581032                48.35750          15.76133
-    ## 2   solution_2          0.3561382                51.65796          15.26430
-    ## 3   solution_3          0.2286733                34.95139          23.29413
-    ## 4   solution_4          0.2206898                50.81793          21.42134
-    ## 5   solution_5          0.3041822                51.02351          19.53688
-    ## 6   solution_6          0.3328820                50.81700          17.66222
-    ## 7   solution_7          0.3094408                49.98532          19.53835
-    ## 8   solution_8          0.3352435                50.04114          17.69861
-    ## 9   solution_9          0.2568405                49.15617          21.42735
-    ## 10 solution_10          0.3026054                49.38533          19.55482
-    ## 11 solution_11          0.3310988                49.13349          17.78224
+    ##         name threatened_species public_interest_species vulnerable_carbon
+    ## 1 solution_1           61.41344                26.34550          15.86696
+    ## 2 solution_2           58.15168                32.65586          15.33272
+    ## 3 solution_3           39.75290                17.02601          23.30020
+    ## 4 solution_4           45.32209                31.07989          19.58390
+    ## 5 solution_5           53.47090                31.21428          17.73247
+    ## 6 solution_6           54.05528                30.44821          17.78764
+    ## 7 solution_7           38.86971                27.93015          21.45098
+    ## 8 solution_8           49.92638                28.10809          19.59451
+    ## 9 solution_9           56.29080                28.66153          17.74546
 
 ``` r
 # create plot to visualize trade-offs based on metrics

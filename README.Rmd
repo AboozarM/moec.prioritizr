@@ -113,11 +113,6 @@ We will now import data for native bird species. We will use the `get_wa_species
 wa_species <- get_wa_species()
 wa_attr <- get_wa_attr()
 
-# rescale public interest scores,
-# note we use log10 transformation due to very high values and add a
-# value of 0.01 so that all species have a non-zero value
-wa_attr$interest_score <- log10(wa_attr$interest_score + 1) + 0.01
-
 # preview data
 print(wa_species)
 print(wa_attr)
@@ -239,11 +234,8 @@ metric_data$threatened_species <- vapply(
   ms,
   FUN.VALUE = numeric(1),
   function(x) {
-    mean(
-      eval_target_coverage_summary(p1, x)$relative_met *
-      100 *
-      wa_attr$extinction_prob
-    )
+      weighted.mean(eval_target_coverage_summary(p1, x)$relative_met * 100,
+                    wa_attr$extinction_prob, na.rm = TRUE)
   }
 )
 
@@ -255,11 +247,8 @@ metric_data$public_interest_species <- vapply(
   ms,
   FUN.VALUE = numeric(1),
   function(x) {
-    mean(
-      eval_target_coverage_summary(p2, x)$relative_met *
-      100 *
-      wa_attr$interest_score
-    )
+      weighted.mean(eval_target_coverage_summary(p2, x)$relative_met * 100,
+                  wa_attr$interest_score, na.rm = TRUE)
   }
 )
 
@@ -270,9 +259,8 @@ metric_data$vulnerable_carbon <- vapply(
   ms,
   FUN.VALUE = numeric(1),
   function(x) {
-    mean(
-      eval_feature_representation_summary(p3, x)$relative_held * 100
-    )
+      mean(eval_feature_representation_summary(p3, x)$relative_held * 100,
+         na.rm = TRUE)
   }
 )
 
