@@ -31,3 +31,4 @@ Meta/*
 /doc/
 /Meta/
 .Rproj.user/*
+.Rproj.user
