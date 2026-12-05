@@ -1,7 +1,7 @@
 
 <!--- README.md is generated from README.Rmd. Please edit that file -->
 
-## moec.prioritizr: Multi-Objective Prioritization with the Epsilon-Constraint Approach
+## moec.prioritizr: Spatial Multi-Objective Prioritization with the Epsilon-Constraint Approach
 
 [![lifecycle](https://img.shields.io/badge/Lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html)
 [![R-CMD-check-Ubuntu](https://img.shields.io/github/actions/workflow/status/AboozarM/moec.prioritizr/R-CMD-check-ubuntu.yaml?branch=master&label=Ubuntu)](https://github.com/AboozarM/moec.prioritizr/actions)
