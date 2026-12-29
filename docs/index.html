@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Multi-Objective Prioritization with the Epsilon-Constraint Approach • moec.prioritizr</title>
+<title>Multi-Objective Prioritization with Epsilon-Constraint Approach • moec.prioritizr</title>
 <!-- katex math --><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script><script src="katex-auto.js"></script><script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Multi-Objective Prioritization with the Epsilon-Constraint Approach">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Multi-Objective Prioritization with Epsilon-Constraint Approach">
 <meta name="description" content="Systematic conservation planning is a framework to identify priority areas for conservation management (Giakoumi et al. 2025, &lt;doi:10.1016/j.tree.2024.12.002&gt;). Briefly, priority areas are identified by formulating a mathematical optimization problem based on conservation objectives and requirements and then using optimization algorithms to generate solutions. To help account for multiple objectives, this package provides an implementation of the epsilon-constraint approach for multi-objective optimization (Eichfelder 2008, &lt;doi:10.1007/978-3-540-79159-1&gt;). This package is designed as a plugin for the prioritizr package, a general purpose package for systematic conservation planning (Hanson et al. 2025, &lt;doi:10.1111/cobi.14376&gt;), and provides enhanced functionality. By using multi-objective optimization approaches, conservation scientists and practitioners can explore trade-offs and identify solutions that represent a desirable compromise among multiple objectives (Neubert et al. 2025, &lt;doi:10.1016/j.tree.2025.09.007&gt;).">
 <meta property="og:description" content="Systematic conservation planning is a framework to identify priority areas for conservation management (Giakoumi et al. 2025, &lt;doi:10.1016/j.tree.2024.12.002&gt;). Briefly, priority areas are identified by formulating a mathematical optimization problem based on conservation objectives and requirements and then using optimization algorithms to generate solutions. To help account for multiple objectives, this package provides an implementation of the epsilon-constraint approach for multi-objective optimization (Eichfelder 2008, &lt;doi:10.1007/978-3-540-79159-1&gt;). This package is designed as a plugin for the prioritizr package, a general purpose package for systematic conservation planning (Hanson et al. 2025, &lt;doi:10.1111/cobi.14376&gt;), and provides enhanced functionality. By using multi-objective optimization approaches, conservation scientists and practitioners can explore trade-offs and identify solutions that represent a desirable compromise among multiple objectives (Neubert et al. 2025, &lt;doi:10.1016/j.tree.2025.09.007&gt;).">
 </head>
@@ -47,7 +47,7 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level2">
-<h2 id="moecprioritizr-spatial-multi-objective-prioritization-with-the-epsilon-constraint-approach">moec.prioritizr: Spatial Multi-Objective Prioritization with the Epsilon-Constraint Approach<a class="anchor" aria-label="anchor" href="#moecprioritizr-spatial-multi-objective-prioritization-with-the-epsilon-constraint-approach"></a>
+<h2 id="moecprioritizr-multi-objective-prioritization-with-epsilon-constraint-approach">moec.prioritizr: Multi-Objective Prioritization with Epsilon-Constraint Approach<a class="anchor" aria-label="anchor" href="#moecprioritizr-multi-objective-prioritization-with-epsilon-constraint-approach"></a>
 </h2>
 <p><a href="https://lifecycle.r-lib.org/articles/stages.html" class="external-link"><img src="https://img.shields.io/badge/Lifecycle-stable-brightgreen.svg" alt="lifecycle"></a> <a href="https://github.com/AboozarM/moec.prioritizr/actions" class="external-link"><img src="https://img.shields.io/github/actions/workflow/status/AboozarM/moec.prioritizr/R-CMD-check-ubuntu.yaml?branch=master&amp;label=Ubuntu" alt="R-CMD-check-Ubuntu"></a> <a href="https://github.com/AboozarM/moec.prioritizr/actions" class="external-link"><img src="https://img.shields.io/github/actions/workflow/status/AboozarM/moec.prioritizr/R-CMD-check-windows.yaml?branch=master&amp;label=Windows" alt="R-CMD-check-Windows"></a> <a href="https://github.com/AboozarM/moec.prioritizr/actions" class="external-link"><img src="https://img.shields.io/github/actions/workflow/status/AboozarM/moec.prioritizr/R-CMD-check-macos.yaml?branch=master&amp;label=macOS" alt="R-CMD-check-macOS"></a> <a href="https://github.com/AboozarM/moec.prioritizr/actions" class="external-link"><img src="https://img.shields.io/github/actions/workflow/status/AboozarM/moec.prioritizr/documentation.yaml?branch=master&amp;label=Documentation" alt="Documentation"></a> <a href="https://app.codecov.io/gh/AboozarM/moec.prioritizr/branch/master" class="external-link"><img src="https://img.shields.io/codecov/c/github/AboozarM/moec.prioritizr?label=Coverage" alt="Coverage Status"></a></p>
 <div class="section level3">
@@ -221,7 +221,7 @@
 <span>    vulnerable_carbon <span class="op">=</span> <span class="va">p3</span></span>
 <span>  <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="reference/add_eps_constraint_approach.html">add_eps_constraint_approach</a></span><span class="op">(</span>n_per_problem <span class="op">=</span> <span class="fl">3</span>, verbose <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="https://prioritizr.net/reference/add_default_solver.html" class="external-link">add_default_solver</a></span><span class="op">(</span>verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://prioritizr.net/reference/add_default_solver.html" class="external-link">add_default_solver</a></span><span class="op">(</span>gap <span class="op">=</span> <span class="fl">0.05</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># print multi-objective problem</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">mp</span><span class="op">)</span></span></code></pre></div>
@@ -258,7 +258,7 @@
 <span id="cb20-31"><a href="#cb20-31" tabindex="-1"></a><span class="do">## │└•decisions:   binary decision</span></span>
 <span id="cb20-32"><a href="#cb20-32" tabindex="-1"></a><span class="do">## └•optimization</span></span>
 <span id="cb20-33"><a href="#cb20-33" tabindex="-1"></a><span class="do">##  ├•approach:    epsilon constraint approach (`n_per_problem` = 3, `verbose` = TRUE)</span></span>
-<span id="cb20-34"><a href="#cb20-34" tabindex="-1"></a><span class="do">##  └•solver:      gurobi solver (`gap` = 0.1, `time_limit` = 2147483647, `presolve` = 2, `threads` = 1, …)</span></span>
+<span id="cb20-34"><a href="#cb20-34" tabindex="-1"></a><span class="do">##  └•solver:      gurobi solver (`gap` = 0.05, `time_limit` = 2147483647, `presolve` = 2, …)</span></span>
 <span id="cb20-35"><a href="#cb20-35" tabindex="-1"></a><span class="do">## # ℹ Use `summary(...)` to see further details.</span></span></code></pre></div>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># solve problem to generate prioritizations,</span></span>
@@ -333,17 +333,17 @@
 <span><span class="co"># print the metrics</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">metric_data</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb26"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" tabindex="-1"></a><span class="do">##           name threatened_species public_interest_species vulnerable_carbon</span></span>
-<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a><span class="do">## 1   solution_1           61.56867                22.00607          15.78164</span></span>
-<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a><span class="do">## 2   solution_2           59.73343                26.10403          15.80924</span></span>
-<span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a><span class="do">## 3   solution_3           39.33182                16.60649          23.30394</span></span>
-<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a><span class="do">## 4   solution_4           43.16686                25.08628          21.43349</span></span>
-<span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a><span class="do">## 5   solution_5           51.01872                25.16538          19.57759</span></span>
-<span id="cb26-7"><a href="#cb26-7" tabindex="-1"></a><span class="do">## 6   solution_6           57.35691                25.08214          17.66310</span></span>
-<span id="cb26-8"><a href="#cb26-8" tabindex="-1"></a><span class="do">## 7   solution_7           43.16686                25.08628          21.43349</span></span>
-<span id="cb26-9"><a href="#cb26-9" tabindex="-1"></a><span class="do">## 8   solution_8           52.68781                24.11270          19.55099</span></span>
-<span id="cb26-10"><a href="#cb26-10" tabindex="-1"></a><span class="do">## 9   solution_9           57.62321                24.09230          17.68824</span></span>
-<span id="cb26-11"><a href="#cb26-11" tabindex="-1"></a><span class="do">## 10 solution_10           52.79001                23.27699          19.64548</span></span>
-<span id="cb26-12"><a href="#cb26-12" tabindex="-1"></a><span class="do">## 11 solution_11           58.14823                23.03773          17.69601</span></span></code></pre></div>
+<span id="cb26-2"><a href="#cb26-2" tabindex="-1"></a><span class="do">## 1   solution_1           63.44574                22.21937          14.01904</span></span>
+<span id="cb26-3"><a href="#cb26-3" tabindex="-1"></a><span class="do">## 2   solution_2           56.72949                29.46854          14.72709</span></span>
+<span id="cb26-4"><a href="#cb26-4" tabindex="-1"></a><span class="do">## 3   solution_3           29.91295                14.97295          24.59359</span></span>
+<span id="cb26-5"><a href="#cb26-5" tabindex="-1"></a><span class="do">## 4   solution_4           48.69992                27.66063          19.30645</span></span>
+<span id="cb26-6"><a href="#cb26-6" tabindex="-1"></a><span class="do">## 5   solution_5           56.40843                27.65787          16.71476</span></span>
+<span id="cb26-7"><a href="#cb26-7" tabindex="-1"></a><span class="do">## 6   solution_6           36.83647                25.85182          21.95031</span></span>
+<span id="cb26-8"><a href="#cb26-8" tabindex="-1"></a><span class="do">## 7   solution_7           51.10591                25.87948          19.31564</span></span>
+<span id="cb26-9"><a href="#cb26-9" tabindex="-1"></a><span class="do">## 8   solution_8           56.90479                25.85090          17.56152</span></span>
+<span id="cb26-10"><a href="#cb26-10" tabindex="-1"></a><span class="do">## 9   solution_9           40.92340                24.09357          22.01739</span></span>
+<span id="cb26-11"><a href="#cb26-11" tabindex="-1"></a><span class="do">## 10 solution_10           53.26189                24.11647          19.36244</span></span>
+<span id="cb26-12"><a href="#cb26-12" tabindex="-1"></a><span class="do">## 11 solution_11           57.92145                24.03463          17.70269</span></span></code></pre></div>
 <div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># create plot to visualize trade-offs based on metrics</span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span></span>
@@ -376,7 +376,7 @@
 </h3>
 <p>Please cite the <em>moec.prioritizr R</em> package when using it in publications. To cite the package, please use:</p>
 <blockquote>
-<p>Mohammadi A and Hanson JO (2026). <em>moec.prioritizr: Multi-objective prioritization with the epsilon-constraint approach</em>. R package version 1.0.1, <a href="https://AboozarM.github.io/moec.prioritizr/" class="uri">https://AboozarM.github.io/moec.prioritizr/</a>.</p>
+<p>Mohammadi A and Hanson JO (2026). <em>moec.prioritizr: Multi-objective prioritization with epsilon-constraint approach</em>. R package version 1.0.1, <a href="https://AboozarM.github.io/moec.prioritizr/" class="uri">https://AboozarM.github.io/moec.prioritizr/</a>.</p>
 </blockquote>
 </div>
 <div class="section level3">

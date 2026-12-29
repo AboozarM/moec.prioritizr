@@ -15,11 +15,11 @@ Source:
 [`DESCRIPTION`](https://github.com/AboozarM/moec.prioritizr/blob/HEAD/DESCRIPTION)
 
 Mohammadi A, Hanson JO (2026). *moec.prioritizr: Multi-Objective
-Prioritization with the Epsilon-Constraint Approach*. R package version
+Prioritization with Epsilon-Constraint Approach*. R package version
 1.0.1, <https://AboozarM.github.io/moec.prioritizr/>.
 
     @Manual{,
-      title = {moec.prioritizr: Multi-Objective Prioritization with the Epsilon-Constraint Approach},
+      title = {moec.prioritizr: Multi-Objective Prioritization with Epsilon-Constraint Approach},
       author = {Aboozar Mohammadi and Jeffrey O Hanson},
       year = {2026},
       note = {R package version 1.0.1},

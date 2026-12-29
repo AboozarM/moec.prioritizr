@@ -1,5 +1,5 @@
 Package: moec.prioritizr
-Title: Multi-Objective Prioritization with the Epsilon-Constraint Approach
+Title: Multi-Objective Prioritization with Epsilon-Constraint Approach
 Version: 1.0.1
 Authors@R:
     c(person('Aboozar', 'Mohammadi',

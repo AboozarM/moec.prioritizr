@@ -6,7 +6,7 @@ Overview of the package.
 
 - [`moec.prioritizr`](https://AboozarM.github.io/moec.prioritizr/reference/moec.prioritizr.md)
   [`moec.prioritizr-package`](https://AboozarM.github.io/moec.prioritizr/reference/moec.prioritizr.md)
-  : moec.prioritizr: Multi-Objective Prioritization with the
+  : moec.prioritizr: Multi-Objective Prioritization with
   Epsilon-Constraint Approach
 
 ## Multi-objective optimization

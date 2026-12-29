@@ -1,4 +1,4 @@
-## moec.prioritizr: Spatial Multi-Objective Prioritization with the Epsilon-Constraint Approach
+## moec.prioritizr: Multi-Objective Prioritization with Epsilon-Constraint Approach
 
 [![lifecycle](https://img.shields.io/badge/Lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html)
 [![R-CMD-check-Ubuntu](https://img.shields.io/github/actions/workflow/status/AboozarM/moec.prioritizr/R-CMD-check-ubuntu.yaml?branch=master&label=Ubuntu)](https://github.com/AboozarM/moec.prioritizr/actions)
@@ -330,7 +330,7 @@ mp <-
     vulnerable_carbon = p3
   ) %>%
   add_eps_constraint_approach(n_per_problem = 3, verbose = TRUE) %>%
-  add_default_solver(verbose = FALSE)
+  add_default_solver(gap = 0.05, verbose = FALSE)
 
 # print multi-objective problem
 print(mp)
@@ -370,7 +370,7 @@ print(mp)
 ## │└•decisions:   binary decision
 ## └•optimization
 ##  ├•approach:    epsilon constraint approach (`n_per_problem` = 3, `verbose` = TRUE)
-##  └•solver:      gurobi solver (`gap` = 0.1, `time_limit` = 2147483647, `presolve` = 2, `threads` = 1, …)
+##  └•solver:      gurobi solver (`gap` = 0.05, `time_limit` = 2147483647, `presolve` = 2, …)
 ## # ℹ Use `summary(...)` to see further details.
 ```
 
@@ -464,17 +464,17 @@ print(metric_data)
 
 ``` R
 ##           name threatened_species public_interest_species vulnerable_carbon
-## 1   solution_1           61.56867                22.00607          15.78164
-## 2   solution_2           59.73343                26.10403          15.80924
-## 3   solution_3           39.33182                16.60649          23.30394
-## 4   solution_4           43.16686                25.08628          21.43349
-## 5   solution_5           51.01872                25.16538          19.57759
-## 6   solution_6           57.35691                25.08214          17.66310
-## 7   solution_7           43.16686                25.08628          21.43349
-## 8   solution_8           52.68781                24.11270          19.55099
-## 9   solution_9           57.62321                24.09230          17.68824
-## 10 solution_10           52.79001                23.27699          19.64548
-## 11 solution_11           58.14823                23.03773          17.69601
+## 1   solution_1           63.44574                22.21937          14.01904
+## 2   solution_2           56.72949                29.46854          14.72709
+## 3   solution_3           29.91295                14.97295          24.59359
+## 4   solution_4           48.69992                27.66063          19.30645
+## 5   solution_5           56.40843                27.65787          16.71476
+## 6   solution_6           36.83647                25.85182          21.95031
+## 7   solution_7           51.10591                25.87948          19.31564
+## 8   solution_8           56.90479                25.85090          17.56152
+## 9   solution_9           40.92340                24.09357          22.01739
+## 10 solution_10           53.26189                24.11647          19.36244
+## 11 solution_11           57.92145                24.03463          17.70269
 ```
 
 ``` r
@@ -512,8 +512,8 @@ Please cite the *moec.prioritizr R* package when using it in
 publications. To cite the package, please use:
 
 > Mohammadi A and Hanson JO (2026). *moec.prioritizr: Multi-objective
-> prioritization with the epsilon-constraint approach*. R package
-> version 1.0.1, <https://AboozarM.github.io/moec.prioritizr/>.
+> prioritization with epsilon-constraint approach*. R package version
+> 1.0.1, <https://AboozarM.github.io/moec.prioritizr/>.
 
 ### Getting help
 

@@ -19,7 +19,7 @@ knitr::opts_chunk$set(
 
 <!--- README.md is generated from README.Rmd. Please edit that file -->
 
-## moec.prioritizr: Spatial Multi-Objective Prioritization with the Epsilon-Constraint Approach
+## moec.prioritizr: Multi-Objective Prioritization with Epsilon-Constraint Approach
 
 [![lifecycle](https://img.shields.io/badge/Lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html)
 [![R-CMD-check-Ubuntu](https://img.shields.io/github/actions/workflow/status/AboozarM/moec.prioritizr/R-CMD-check-ubuntu.yaml?branch=master&label=Ubuntu)](https://github.com/AboozarM/moec.prioritizr/actions)
@@ -184,7 +184,7 @@ mp <-
     vulnerable_carbon = p3
   ) %>%
   add_eps_constraint_approach(n_per_problem = 3, verbose = TRUE) %>%
-  add_default_solver(verbose = FALSE)
+  add_default_solver(gap = 0.05, verbose = FALSE)
 
 # print multi-objective problem
 print(mp)
@@ -300,7 +300,7 @@ print(p)
 Please cite the _moec.prioritizr R_ package when using it in publications. To cite the package, please use:
 
 ```{r, echo = FALSE, results = "asis", comment = ""}
-cat(paste0("> Mohammadi A and Hanson JO (2026). _moec.prioritizr: Multi-objective prioritization with the epsilon-constraint approach_. R package version 1.0.1, <https://AboozarM.github.io/moec.prioritizr/>."))
+cat(paste0("> Mohammadi A and Hanson JO (2026). _moec.prioritizr: Multi-objective prioritization with epsilon-constraint approach_. R package version 1.0.1, <https://AboozarM.github.io/moec.prioritizr/>."))
 ```
 
 ### Getting help
