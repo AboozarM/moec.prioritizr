@@ -1,6 +1,6 @@
 Package: moec.prioritizr
 Title: Multi-Objective Prioritization with the Epsilon-Constraint Approach
-Version: 1.0.0
+Version: 1.0.1
 Authors@R:
     c(person('Aboozar', 'Mohammadi',
     email='mohammadi.aboozar@gmail.com',
@@ -44,7 +44,7 @@ Imports:
     R6 (>= 2.5.1),
     assertthat (>= 0.2.0),
     Matrix (>= 1.3-0),
-    prioritizr (>= 9.0.0.0),
+    prioritizr (>= 9.0.2),
     rlang (>= 1.1.0),
     terra (>= 1.8-54),
     units (>= 0.8.7),
@@ -66,8 +66,9 @@ Collate:
     'import-standalone-assertions_handlers.R'
     'import-standalone-assertions_class.R'
     'add_eps_constraint_approach.R'
+    'import-standalone-do_run_example.R'
     'package.R'
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.2
 Config/Needs/website:
     ggplot2,
     prioritizrdata

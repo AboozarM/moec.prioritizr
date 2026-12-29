@@ -180,7 +180,6 @@ for other functions for adding an approach.
 # load packages
 library(prioritizr)
 library(terra)
-#> terra 1.9.27
 #> 
 #> Attaching package: ‘terra’
 #> The following object is masked from ‘package:prioritizr’:

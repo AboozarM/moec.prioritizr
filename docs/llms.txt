@@ -1,4 +1,4 @@
-## moec.prioritizr: Multi-Objective Prioritization with the Epsilon-Constraint Approach
+## moec.prioritizr: Spatial Multi-Objective Prioritization with the Epsilon-Constraint Approach
 
 [![lifecycle](https://img.shields.io/badge/Lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html)
 [![R-CMD-check-Ubuntu](https://img.shields.io/github/actions/workflow/status/AboozarM/moec.prioritizr/R-CMD-check-ubuntu.yaml?branch=master&label=Ubuntu)](https://github.com/AboozarM/moec.prioritizr/actions)
@@ -107,7 +107,7 @@ plot(wa_pu, main = "Costs", axes = FALSE)
 
 ![](reference/figures/README-planning_units-1.png)
 
-We will also import data on existing 0rotected areas. To achieve this,
+We will also import data on existing protected areas. To achieve this,
 we will use the
 [`get_wa_locked_in()`](http://prioritizr.github.io/prioritizrdata/reference/wa_data.md)
 function to import spatially explicit protected area data as a
@@ -167,11 +167,6 @@ interpretation.
 wa_species <- get_wa_species()
 wa_attr <- get_wa_attr()
 
-# rescale public interest scores,
-# note we use log10 transformation due to very high values and add a
-# value of 0.01 so that all species have a non-zero value
-wa_attr$interest_score <- log10(wa_attr$interest_score + 1) + 0.01
-
 # preview data
 print(wa_species)
 ```
@@ -196,16 +191,16 @@ print(wa_attr)
 ## # A tibble: 396 × 6
 ##    feature                  binomial family order extinction_prob interest_score
 ##    <chr>                    <chr>    <chr>  <chr>           <dbl>          <dbl>
-##  1 Recurvirostra americana… Recurvi… Recur… Char…          0.0009          0.01 
-##  2 Botaurus lentiginosus (… Botauru… Ardei… Pele…          0.0009          0.311
-##  3 Botaurus lentiginosus (… Botauru… Ardei… Pele…          0.0009          0.311
-##  4 Corvus brachyrhynchos (… Corvus … Corvi… Pass…          0.0009          0.01 
-##  5 Corvus brachyrhynchos (… Corvus … Corvi… Pass…          0.0009          0.01 
-##  6 Cinclus mexicanus (full) Cinclus… Cincl… Pass…          0.0009          0.01 
-##  7 Spinus tristis (breedin… Spinus … Fring… Pass…          0.0009          0.01 
-##  8 Spinus tristis (nonbree… Spinus … Fring… Pass…          0.0009          0.01 
-##  9 Falco sparverius (breed… Falco s… Falco… Falc…          0.0009          3.73 
-## 10 Falco sparverius (nonbr… Falco s… Falco… Falc…          0.0009          3.73 
+##  1 Recurvirostra americana… Recurvi… Recur… Char…          0.0009          14912
+##  2 Botaurus lentiginosus (… Botauru… Ardei… Pele…          0.0009          22676
+##  3 Botaurus lentiginosus (… Botauru… Ardei… Pele…          0.0009          22676
+##  4 Corvus brachyrhynchos (… Corvus … Corvi… Pass…          0.0009         101934
+##  5 Corvus brachyrhynchos (… Corvus … Corvi… Pass…          0.0009         101934
+##  6 Cinclus mexicanus (full) Cinclus… Cincl… Pass…          0.0009          13843
+##  7 Spinus tristis (breedin… Spinus … Fring… Pass…          0.0009         131146
+##  8 Spinus tristis (nonbree… Spinus … Fring… Pass…          0.0009         131146
+##  9 Falco sparverius (breed… Falco s… Falco… Falc…          0.0009         118423
+## 10 Falco sparverius (nonbr… Falco s… Falco… Falc…          0.0009         118423
 ## # ℹ 386 more rows
 ```
 
@@ -242,7 +237,7 @@ print(wa_carbon)
 ## source      : wa_carbon.tif
 ## name        : vulnerable carbon
 ## min value   :                 0
-## max value   :        266.039307
+## max value   :        267.480286
 ```
 
 ``` r
@@ -276,9 +271,9 @@ priority areas seek to promote representation of (i) threatened species
 public interest species (based on public interest, per
 `wa_attr$interest_score`), and (iii) vulnerable carbon. When consider
 how well each species is represented, we will consider each species to
-be adequately represented if at least 40% of its distributed is covered
+be adequately represented if at least 80% of its distributed is covered
 by existing protected areas and priority areas (in other words, we will
-consider relative targets of 40%). Additionally, we will use locked in
+consider relative targets of 80%). Additionally, we will use locked in
 constraints so that existing protected areas are selected by the
 prioritization and ensure priority areas complement existing protected
 areas. Furthermore, we will set budgets to ensure that the total cost of
@@ -362,7 +357,7 @@ print(mp)
 ## │││└•1:         none specified
 ## ││└•features:   "Recurvirostra americana (breeding)", … (396 total)
 ## ││ ├•targets:   relative targets (all equal to 0.8)
-## ││ └•weights:   continuous values (between 0.01 and 5.492126)
+## ││ └•weights:   continuous values (between 0 and 3840298)
 ## │├•name:        vulnerable_carbon
 ## ││├•objective:  maximum weighted sum objective (`budget` = 5249.094)
 ## ││├•penalties:
@@ -433,11 +428,8 @@ metric_data$threatened_species <- vapply(
   ms,
   FUN.VALUE = numeric(1),
   function(x) {
-    mean(
-      eval_target_coverage_summary(p1, x)$relative_met *
-      100 *
-      wa_attr$extinction_prob
-    )
+      weighted.mean(eval_target_coverage_summary(p1, x)$relative_met * 100,
+                    wa_attr$extinction_prob, na.rm = TRUE)
   }
 )
 
@@ -449,11 +441,8 @@ metric_data$public_interest_species <- vapply(
   ms,
   FUN.VALUE = numeric(1),
   function(x) {
-    mean(
-      eval_target_coverage_summary(p2, x)$relative_met *
-      100 *
-      wa_attr$interest_score
-    )
+      weighted.mean(eval_target_coverage_summary(p2, x)$relative_met * 100,
+                  wa_attr$interest_score, na.rm = TRUE)
   }
 )
 
@@ -464,9 +453,8 @@ metric_data$vulnerable_carbon <- vapply(
   ms,
   FUN.VALUE = numeric(1),
   function(x) {
-    mean(
-      eval_feature_representation_summary(p3, x)$relative_held * 100
-    )
+      mean(eval_feature_representation_summary(p3, x)$relative_held * 100,
+         na.rm = TRUE)
   }
 )
 
@@ -476,17 +464,17 @@ print(metric_data)
 
 ``` R
 ##           name threatened_species public_interest_species vulnerable_carbon
-## 1   solution_1          0.3581032                48.35750          15.76133
-## 2   solution_2          0.3561382                51.65796          15.26430
-## 3   solution_3          0.2286733                34.95139          23.29413
-## 4   solution_4          0.2206898                50.81793          21.42134
-## 5   solution_5          0.3041822                51.02351          19.53688
-## 6   solution_6          0.3328820                50.81700          17.66222
-## 7   solution_7          0.3094408                49.98532          19.53835
-## 8   solution_8          0.3352435                50.04114          17.69861
-## 9   solution_9          0.2568405                49.15617          21.42735
-## 10 solution_10          0.3026054                49.38533          19.55482
-## 11 solution_11          0.3310988                49.13349          17.78224
+## 1   solution_1           61.56867                22.00607          15.78164
+## 2   solution_2           59.73343                26.10403          15.80924
+## 3   solution_3           39.33182                16.60649          23.30394
+## 4   solution_4           43.16686                25.08628          21.43349
+## 5   solution_5           51.01872                25.16538          19.57759
+## 6   solution_6           57.35691                25.08214          17.66310
+## 7   solution_7           43.16686                25.08628          21.43349
+## 8   solution_8           52.68781                24.11270          19.55099
+## 9   solution_9           57.62321                24.09230          17.68824
+## 10 solution_10           52.79001                23.27699          19.64548
+## 11 solution_11           58.14823                23.03773          17.69601
 ```
 
 ``` r
@@ -525,7 +513,7 @@ publications. To cite the package, please use:
 
 > Mohammadi A and Hanson JO (2026). *moec.prioritizr: Multi-objective
 > prioritization with the epsilon-constraint approach*. R package
-> version 1.0.0, <https://AboozarM.github.io/moec.prioritizr/>.
+> version 1.0.1, <https://AboozarM.github.io/moec.prioritizr/>.
 
 ### Getting help
 
