@@ -194,7 +194,7 @@ NULL
 #' Eichfelder G (2008) _Adaptive Scalarization Methods in Multiobjective
 #' Optimization_. Springer Berlin Heidelberg.
 #'
-#' @examplesIf prioritizr::do_run_example()
+#' @examplesIf asNamespace("moec.prioritizr")$do_run_example("highs")
 #' # in this example, we aim to identify a set of planning units that will
 #' # not exceed a particular budget and meet objectives for
 #' # (i) representing species that are important for ecosystem

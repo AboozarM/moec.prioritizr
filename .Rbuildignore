@@ -30,3 +30,4 @@ LICENSE
 .covrignore
 ^\.github$
 codecov.yml
+^\.urlignore$
